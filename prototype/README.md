@@ -91,3 +91,7 @@ prototype/
 ├─ start-prototype.bat     Windows 一键启动脚本
 └─ README.md
 ```
+
+## License
+
+MIT Non-Commercial License (MITNC) © 2026 ziyang89，见仓库根目录 [LICENSE](../LICENSE)。

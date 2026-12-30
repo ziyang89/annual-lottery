@@ -6,7 +6,7 @@
   "main": "electron/main.js",
   "private": true,
   "author": "Annual Lottery",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "start": "electron .",
     "dev": "electron .",
@@ -32,6 +32,7 @@
       "electron/**/*",
       "renderer/**/*",
       "build/icon.ico",
+      "LICENSE",
       "package.json"
     ],
     "win": {

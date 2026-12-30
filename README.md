@@ -40,7 +40,7 @@
 │  ├─ 年会抽奖软件需求调研报告.md
 │  ├─ 年会抽奖功能补充调研与差距清单.md
 │  └─ images/
-├─ LICENSE                MIT
+├─ LICENSE                MIT Non-Commercial License (MITNC)
 └─ README.md
 ```
 
@@ -88,4 +88,6 @@ python -m http.server 8080
 
 ## License
 
-[MIT](LICENSE) © 2026 ziyang89
+[MIT Non-Commercial License (MITNC)](LICENSE) © 2026 ziyang89
+
+可免费用于个人、教育、非营利场景；**未经版权人书面许可，不得用于商业用途**（如企业内部使用、收费产品/服务等）。详见 [LICENSE](LICENSE)。

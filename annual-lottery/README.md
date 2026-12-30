@@ -103,3 +103,9 @@ annual-lottery/
 
 - 渲染层代码与 `prototype/` 基本同源：`isDesktop` 为真时走 IPC 同步、`state.json` 持久化、系统保存对话框与打印；在浏览器里仍可降级运行（storage 事件同步、localStorage 存储）。
 - 后续可做（P1/P2）：头像与奖品图片、每奖项独立舞台与音乐、更多舞台动效、公证卡可验证公平、中奖战报海报、手机扫码签到 / 弹幕 / 核销、多语言、多场次、代码签名与自动更新。
+
+## License
+
+[MIT Non-Commercial License (MITNC)](LICENSE) © 2026 ziyang89
+
+可免费用于个人、教育、非营利场景；未经版权人书面许可，不得用于商业用途。详见 [LICENSE](LICENSE)。
