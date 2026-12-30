@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>年会抽奖 · 原型 v2</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23090a10'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23f2c879'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="gold">
+
+  <!-- ===================== 大屏端 ===================== -->
+  <section id="view-screen" class="view view-screen" hidden>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+
+    <header class="screen-top">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div class="brand-text">
+          <span class="brand-title" id="brandTitle">2027 年度盛典</span>
+          <span class="brand-sub" id="brandSub">ANNUAL PARTY</span>
+        </div>
+        <span class="mode-badge" id="modeBadge" hidden></span>
+      </div>
+      <div class="tools">
+        <button class="icon-btn" id="btnSound" title="音效总开关">
+          <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+          <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
+        </button>
+        <button class="icon-btn" id="btnTheme" title="切换舞台主题">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+        </button>
+        <button class="icon-btn" id="btnFullscreen" title="全屏 (F)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+        <a class="icon-btn" href="#/control" title="控制台">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+        </a>
+        <a class="icon-btn" href="#/admin" title="管理后台">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg>
+        </a>
+        <button class="icon-btn" id="btnMore" title="更多工具">⋯</button>
+      </div>
+      <div class="more-menu" id="moreMenu" hidden>
+        <button data-more="temp">临时加奖</button>
+        <button data-more="rehearsal" id="moreRehearsal">进入彩排</button>
+        <button data-more="demo">演示模式</button>
+        <button data-more="reset">重置进度</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="stage-left">
+        <div class="eyebrow" id="stageEyebrow">年度盛典</div>
+        <h1 class="prize-title" id="stagePrizeName">三等奖</h1>
+        <div class="prize-sub" id="stagePrizeSub">本轮 10 位</div>
+        <div class="stage-hint" id="stageHint">按 <kbd>空格</kbd> 开始 / 停止</div>
+      </div>
+      <div class="sphere-wrap" id="sphereWrap">
+        <div class="sphere-glow" id="sphereGlow"></div>
+        <div class="sphere" id="sphere"></div>
+      </div>
+    </main>
+
+    <footer class="screen-bottom">
+      <div class="prize-tabs" id="prizeTabs"></div>
+      <div class="primary-wrap">
+        <button class="btn-primary" id="btnDraw"><span class="dot"></span><span id="btnDrawText">开始抽奖</span></button>
+      </div>
+      <div class="secondary-actions">
+        <button class="btn-ghost" id="btnShowWinners">展示中奖</button>
+        <button class="btn-ghost" id="btnUndo">撤销</button>
+      </div>
+    </footer>
+
+    <div class="reveal-overlay" id="revealOverlay" hidden>
+      <div class="reveal-inner">
+        <div class="reveal-eyebrow" id="revealEyebrow">恭喜获奖</div>
+        <div class="reveal-prize" id="revealPrize">三等奖</div>
+        <div class="reveal-grid" id="revealGrid"></div>
+        <div class="reveal-actions">
+          <button class="btn-ghost" id="btnReplay">重放揭晓</button>
+          <button class="btn-ghost" id="btnRedraw">补抽 1 人</button>
+          <button class="btn-primary btn-sm" id="btnCloseReveal">继续</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </section>
+
+  <!-- ===================== 控制台 ===================== -->
+  <section id="view-control" class="view view-page" hidden>
+    <header class="page-top">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div class="brand-text">
+          <span class="brand-title">主持控制台</span>
+          <span class="brand-sub">CONTROL ROOM</span>
+        </div>
+      </div>
+      <nav class="page-nav">
+        <a class="btn-ghost" href="#/">大屏</a>
+        <a class="btn-ghost" href="#/admin">管理后台</a>
+      </nav>
+    </header>
+
+    <main class="page-main">
+      <div class="conn-bar" id="connBar">
+        <span class="conn-dot" id="connDot"></span>
+        <span id="connText">正在检测大屏窗口…</span>
+        <button class="btn-ghost btn-sm" id="btnOpenScreen">打开大屏窗口</button>
+      </div>
+      <div class="mode-banner" id="controlModeBanner" hidden></div>
+
+      <div class="control-grid">
+        <section class="panel">
+          <h2 class="panel-title">抽奖控制</h2>
+          <label class="field">
+            <span>当前奖项</span>
+            <select id="controlPrize"></select>
+          </label>
+          <label class="field">
+            <span>本轮抽取人数（可临时修改，最多为剩余名额）</span>
+            <input id="controlCount" type="number" min="1" max="100" step="1" value="1">
+          </label>
+          <p class="field-hint" id="controlEligible">可参与人数：—</p>
+          <div class="btn-row">
+            <button class="btn-primary" id="btnControlStart">开始抽奖</button>
+            <button class="btn" id="btnControlSkip">跳过动画</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="btnControlReplay">重放揭晓</button>
+            <button class="btn" id="btnControlUndo">撤销整轮</button>
+            <button class="btn btn-danger" id="btnControlReset">重置进度</button>
+          </div>
+          <p class="field-hint" id="controlStatus">状态：空闲</p>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">本轮中奖 <span class="panel-note" id="controlBatchNote"></span></h2>
+          <div class="batch-list" id="controlBatch"></div>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btnControlRedraw">补抽 1 人</button>
+          </div>
+          <h3 class="sub-title">最近中奖</h3>
+          <ul class="recent-list" id="controlRecent"></ul>
+        </section>
+
+        <section class="panel panel-wide">
+          <h2 class="panel-title">现场工具</h2>
+          <div class="tool-grid">
+            <div class="tool-box">
+              <h3>临时加奖</h3>
+              <p class="field-hint">现场追加的奖项独立于常规奖项，不占原名额。</p>
+              <div class="inline-form">
+                <input id="tempName" type="text" placeholder="奖项名称，如 临时红包">
+                <input id="tempCount" type="number" min="1" step="1" value="3">
+                <button class="btn btn-sm" id="btnAddTemp">添加并选中</button>
+              </div>
+            </div>
+            <div class="tool-box">
+              <h3>彩排模式</h3>
+              <p class="field-hint" id="rehearsalHint">彩排进度与正式场隔离，不写入正式中奖记录。</p>
+              <div class="btn-row">
+                <button class="btn btn-sm" id="btnToggleRehearsal">进入彩排</button>
+                <button class="btn btn-sm" id="btnResetRehearsal">重新彩排</button>
+              </div>
+            </div>
+            <div class="tool-box">
+              <h3>演示模式</h3>
+              <p class="field-hint">隐藏大屏上的全部操作按钮与鼠标指针，按 <kbd>Esc</kbd> 退出。</p>
+              <div class="btn-row">
+                <button class="btn btn-sm" id="btnToggleDemo">切换演示模式</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel-wide">
+          <h2 class="panel-title">奖项进度</h2>
+          <div class="progress-list" id="controlProgress"></div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================== 管理后台 ===================== -->
+  <section id="view-admin" class="view view-admin" hidden>
+    <aside class="admin-side">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div class="brand-text">
+          <span class="brand-title">抽奖管理</span>
+          <span class="brand-sub">ADMIN</span>
+        </div>
+      </div>
+      <nav class="admin-nav" id="adminNav">
+        <button class="admin-tab is-active" data-tab="people">人员管理</button>
+        <button class="admin-tab" data-tab="prizes">奖项配置</button>
+        <button class="admin-tab" data-tab="winners">中奖记录</button>
+        <button class="admin-tab" data-tab="controlled">受控模式</button>
+        <button class="admin-tab" data-tab="backup">备份与恢复</button>
+        <button class="admin-tab" data-tab="audit">操作日志</button>
+        <button class="admin-tab" data-tab="settings">系统设置</button>
+        <button class="admin-tab" data-tab="help">操作说明</button>
+      </nav>
+      <div class="admin-side-foot">
+        <a class="btn-ghost btn-sm" href="#/">大屏</a>
+        <a class="btn-ghost btn-sm" href="#/control">控制台</a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <!-- 人员管理 -->
+      <section class="admin-panel" id="tab-people">
+        <div class="panel-head">
+          <h2>人员管理 <span class="count-badge" id="peopleCount">0 人</span></h2>
+          <div class="btn-row">
+            <label class="btn-primary btn-sm file-btn">导入 Excel / CSV<input type="file" id="peopleFile" accept=".xlsx,.xls,.csv,.txt" hidden></label>
+            <button class="btn btn-sm" id="btnDownloadTemplate">下载模板</button>
+            <button class="btn-ghost btn-sm" id="btnLoadSample">载入示例名单</button>
+          </div>
+        </div>
+        <div class="panel-box">
+          <p class="field-hint">支持 <code>.xlsx / .xls / .csv / .txt</code> 文件，或在下方粘贴；列格式：<code>姓名,工号,部门,分组</code>（后三列可省略）。导入前会先预检并预览。</p>
+          <textarea id="peopleInput" rows="4" placeholder="张三,EMP001,技术部,技术部&#10;李四,EMP002,市场部,市场部&#10;王五,产品部"></textarea>
+          <div class="btn-row">
+            <button class="btn-primary btn-sm" id="btnImportReplace">粘贴导入并替换名单</button>
+            <button class="btn btn-sm" id="btnAppendPeople">粘贴追加导入</button>
+            <button class="btn btn-danger btn-sm" id="btnClearPeople">清空名单</button>
+          </div>
+        </div>
+        <div class="panel-box">
+          <div class="toolbar">
+            <input id="peopleSearch" type="search" placeholder="搜索姓名 / 工号 / 部门 / 分组">
+            <span class="field-hint toolbar-hint">启用 <span id="peopleEnabled">0</span> 人 · 共 <span id="peopleTotal">0</span> 人</span>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>#</th><th>姓名</th><th>工号</th><th>部门</th><th>分组</th><th>状态</th><th>操作</th></tr></thead>
+              <tbody id="peopleTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 奖项配置 -->
+      <section class="admin-panel" id="tab-prizes" hidden>
+        <div class="panel-head">
+          <h2>奖项配置</h2>
+          <div class="btn-row">
+            <button class="btn-primary btn-sm" id="btnAddPrize">添加奖项</button>
+            <button class="btn btn-sm" id="btnAddTempPrize">添加临时奖</button>
+            <button class="btn btn-sm" id="btnResetPrizes">恢复默认奖项</button>
+          </div>
+        </div>
+        <div class="panel-box">
+          <p class="field-hint">可设置奖项名称、总人数、单次抽取个数、是否可重复中奖、奖品描述、参与分组（留空 = 全员）与分组名额（如 <code>技术部:2,市场部:1</code>，设置后按分组名额抽取）。</p>
+          <div class="prize-list" id="prizeList"></div>
+        </div>
+      </section>
+
+      <!-- 中奖记录 -->
+      <section class="admin-panel" id="tab-winners" hidden>
+        <div class="panel-head">
+          <h2>中奖记录 <span class="count-badge" id="winnersCount">0 条</span></h2>
+          <div class="btn-row">
+            <button class="btn-primary btn-sm" id="btnExportCsv">导出 CSV</button>
+            <button class="btn btn-sm" id="btnExportXlsx">导出 Excel</button>
+            <button class="btn btn-sm" id="btnPrintWinners">打印</button>
+            <button class="btn btn-danger btn-sm" id="btnClearWinners">清空记录</button>
+          </div>
+        </div>
+        <div class="panel-box">
+          <p class="field-hint">这里展示正式场中奖记录；彩排记录不会写入。可标记「已领取」或「作废」（作废后名额回填并记入操作日志）。</p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>时间</th><th>奖项</th><th>姓名</th><th>工号</th><th>部门</th><th>状态</th><th>操作</th></tr></thead>
+              <tbody id="winnersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 受控模式 -->
+      <section class="admin-panel" id="tab-controlled" hidden>
+        <div class="panel-head"><h2>受控模式</h2></div>
+        <div class="panel-box warn-box">
+          <p><strong>受控模式默认关闭。</strong>开启后可按人员设置「必中奖项」「禁止中奖」「权重（1–10）」，所有变更会写入操作日志。请仅在合法、事先告知的场景使用；公开场次建议保持关闭，主打可验证公平。</p>
+          <label class="switch"><input type="checkbox" id="controlledToggle"> 启用受控模式</label>
+        </div>
+        <div class="panel-box">
+          <div class="toolbar">
+            <input id="controlledSearch" type="search" placeholder="搜索姓名 / 工号 / 部门">
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>姓名</th><th>工号</th><th>部门</th><th>必中奖项</th><th>禁止中奖</th><th>权重</th></tr></thead>
+              <tbody id="controlledTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 备份与恢复 -->
+      <section class="admin-panel" id="tab-backup" hidden>
+        <div class="panel-head">
+          <h2>备份与恢复</h2>
+          <div class="btn-row">
+            <button class="btn-primary btn-sm" id="btnSnapshotNow">立即创建快照</button>
+            <button class="btn btn-sm" id="btnExportConfig">导出配置 JSON</button>
+            <label class="btn btn-sm file-btn">导入配置 JSON<input type="file" id="configFile" accept=".json" hidden></label>
+          </div>
+        </div>
+        <div class="panel-box">
+          <p class="field-hint">每次抽奖揭晓、撤销、作废、导入后会自动创建快照，最多保留最近 10 份。恢复快照会覆盖当前名单、奖项、设置与中奖进度。</p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>时间</th><th>说明</th><th>中奖记录</th><th>操作</th></tr></thead>
+              <tbody id="snapshotTbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel-box">
+          <p class="field-hint">危险操作：恢复出厂将清空名单、奖项、中奖记录、设置与全部快照。</p>
+          <button class="btn btn-danger btn-sm" id="btnResetAll">恢复出厂（清空全部数据）</button>
+        </div>
+      </section>
+
+      <!-- 操作日志 -->
+      <section class="admin-panel" id="tab-audit" hidden>
+        <div class="panel-head">
+          <h2>操作日志 <span class="count-badge" id="auditCount">0 条</span></h2>
+          <button class="btn btn-danger btn-sm" id="btnClearAudit">清空日志</button>
+        </div>
+        <div class="panel-box">
+          <p class="field-hint">记录抽奖揭晓、撤销、作废、领取、临时加奖、彩排切换、受控设置、导入与恢复等操作，最多保留 500 条。</p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>时间</th><th>操作</th><th>详情</th></tr></thead>
+              <tbody id="auditTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 系统设置 -->
+      <section class="admin-panel" id="tab-settings" hidden>
+        <div class="panel-head"><h2>系统设置</h2></div>
+        <div class="panel-box">
+          <label class="field"><span>活动标题</span><input id="setTitle" type="text" maxlength="30"></label>
+          <label class="field"><span>副标题</span><input id="setSubtitle" type="text" maxlength="40"></label>
+          <label class="field">
+            <span>舞台主题</span>
+            <select id="setTheme">
+              <option value="gold">暗金 · 恒星日冕</option>
+              <option value="red">红金 · 剧院启幕</option>
+              <option value="blue">深蓝 · 无限光廊</option>
+            </select>
+          </label>
+          <div class="btn-row"><button class="btn-primary btn-sm" id="btnSaveSettings">保存设置</button></div>
+        </div>
+        <div class="panel-box">
+          <h3 class="sub-title">背景音乐与音效</h3>
+          <p class="field-hint">每个场景可选「关闭」「内置合成」或上传本地音频（mp3 / wav / ogg，建议小于 3MB，保存在本机 IndexedDB，不上传）。</p>
+          <div class="bgm-rows">
+            <div class="bgm-row">
+              <span class="bgm-label">暖场音乐</span>
+              <select class="bgm-select" id="bgmSelect-preheat"></select>
+              <label class="btn btn-sm file-btn">上传音频<input type="file" accept="audio/*" class="bgm-upload" data-scene="preheat" hidden></label>
+            </div>
+            <div class="bgm-row">
+              <span class="bgm-label">抽奖中音乐</span>
+              <select class="bgm-select" id="bgmSelect-drawing"></select>
+              <label class="btn btn-sm file-btn">上传音频<input type="file" accept="audio/*" class="bgm-upload" data-scene="drawing" hidden></label>
+            </div>
+            <div class="bgm-row">
+              <span class="bgm-label">揭晓音乐</span>
+              <select class="bgm-select" id="bgmSelect-reveal"></select>
+              <label class="btn btn-sm file-btn">上传音频<input type="file" accept="audio/*" class="bgm-upload" data-scene="reveal" hidden></label>
+            </div>
+          </div>
+          <div class="slider-row"><span>音乐音量</span><input type="range" id="setBgmVolume" min="0" max="100"><span id="bgmVolumeVal">50</span></div>
+          <div class="slider-row"><span>音效音量</span><input type="range" id="setSfxVolume" min="0" max="100"><span id="sfxVolumeVal">70</span></div>
+          <div class="btn-row"><button class="btn-primary btn-sm" id="btnSaveAudio">保存音乐设置</button></div>
+        </div>
+      </section>
+
+      <!-- 操作说明 -->
+      <section class="admin-panel" id="tab-help" hidden>
+        <div class="panel-head"><h2>操作说明</h2></div>
+        <div class="panel-box help-text">
+          <p><strong>推荐流程</strong>：① 在「人员管理」导入 Excel/CSV 名单（可先下载模板）→ ② 在「奖项配置」确认奖项、人数、参与分组 → ③ 用「打开大屏窗口」把大屏拖到投影屏，本页或控制台留在笔记本屏 → ④ 在大屏按 <kbd>空格</kbd> 或控制台点击开始，再按一次停止揭晓。</p>
+          <p><strong>现场应急</strong>：中奖者不在场 → 揭晓层或控制台「本轮中奖」点「作废」→ 名额自动退回 → 点「补抽 1 人」；老板临时加奖 → 控制台「现场工具 → 临时加奖」；想试抽 → 控制台开启「彩排模式」；投屏防误触 → 控制台点「演示模式」。</p>
+          <p><strong>大屏快捷键</strong>：<kbd>空格</kbd> / <kbd>回车</kbd> / 翻页笔 开始或停止；<kbd>F</kbd> 全屏；<kbd>R</kbd> 复位球体视角；<kbd>Esc</kbd> 关闭揭晓层 / 退出演示模式。</p>
+          <p><strong>数据说明</strong>：所有数据保存在浏览器 localStorage（音频存 IndexedDB），同一浏览器下的多个窗口（大屏、控制台、管理后台）会实时同步；每次抽奖后自动快照（最多 10 份），可在「备份与恢复」恢复或导出 JSON；换浏览器或清除站点数据会丢失。</p>
+          <p><strong>公平与受控</strong>：默认使用加密随机数；开抽即确定本轮中奖者并写入记录（先定后演），揭晓动画只负责演出；「受控模式」默认关闭，开启后必中 / 禁止 / 权重都会写入操作日志。</p>
+          <p><strong>原型 v2 已实现</strong>：弃奖/作废/补抽、中奖状态与领奖登记、临时加奖、彩排模式、演示模式、Excel/CSV 导入与预检、分组与分组名额、本轮人数 1–100、受控模式（必中/禁止/权重）、分场景背景音乐与音效、配置 JSON 导入导出、自动快照恢复、操作日志、Excel 导出与打印。</p>
+          <p><strong>后续（Electron 正式版）</strong>：头像/奖品图片、每奖项独立舞台与音乐、更多舞台动效、公证卡可验证公平、手机扫码签到/弹幕/核销、多语言、多场次。</p>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- ===================== 通用弹窗 ===================== -->
+  <div class="modal-mask" id="modalMask" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modalTitle">提示</h3>
+        <button class="mini-btn" id="modalClose" title="关闭">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

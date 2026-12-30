@@ -1,0 +1,61 @@
+{
+  "name": "annual-lottery",
+  "productName": "年会抽奖",
+  "version": "0.2.0",
+  "description": "Windows 本地运行的年会抽奖软件：大屏 + 控制台 + 管理后台，离线可用",
+  "main": "electron/main.js",
+  "private": true,
+  "author": "Annual Lottery",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.annual.lottery",
+    "productName": "年会抽奖",
+    "copyright": "Copyright © 2026 Annual Lottery",
+    "electronDist": "node_modules/electron/dist",
+    "npmRebuild": false,
+    "afterPack": "build/afterPack.js",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "artifactName": "AnnualLottery-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "年会抽奖",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "AnnualLottery-${version}-portable.${ext}"
+    }
+  }
+}
