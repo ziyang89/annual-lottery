@@ -94,4 +94,4 @@ prototype/
 
 ## License
 
-MIT Non-Commercial License (MITNC) © 2026 ziyang89，见仓库根目录 [LICENSE](../LICENSE)。
+MIT + No Capture License (MITNC-1.1) © 2026 ziyang89，见仓库根目录 [LICENSE](../LICENSE)。

@@ -40,7 +40,7 @@
 │  ├─ 年会抽奖软件需求调研报告.md
 │  ├─ 年会抽奖功能补充调研与差距清单.md
 │  └─ images/
-├─ LICENSE                MIT Non-Commercial License (MITNC)
+├─ LICENSE                MIT + No Capture License (MITNC-1.1)
 └─ README.md
 ```
 
@@ -88,6 +88,6 @@ python -m http.server 8080
 
 ## License
 
-[MIT Non-Commercial License (MITNC)](LICENSE) © 2026 ziyang89
+[MIT + No Capture License (MITNC-1.1)](LICENSE) © 2026 ziyang89
 
-可免费用于个人、教育、非营利场景；**未经版权人书面许可，不得用于商业用途**（如企业内部使用、收费产品/服务等）。详见 [LICENSE](LICENSE)。
+`NC` 指 **No Capture**（而非 NonCommercial）：授予 MIT 式的使用、复制、修改、合并、发布、分发、再许可与出售权利，个人与商业使用均可；同时保留全部文本与数据挖掘权利，排除存在「非对称研究限制」或「非对称 VIP 门槛」行为的 AI 实验室受控集团（`SPDX-License-Identifier: LicenseRef-MITNC-1.1`，非 OSI 开源许可）。协议原文与说明见 [the-shop/mitnc](https://github.com/the-shop/mitnc)。

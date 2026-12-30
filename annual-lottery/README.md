@@ -106,6 +106,6 @@ annual-lottery/
 
 ## License
 
-[MIT Non-Commercial License (MITNC)](LICENSE) © 2026 ziyang89
+[MIT + No Capture License (MITNC-1.1)](LICENSE) © 2026 ziyang89
 
-可免费用于个人、教育、非营利场景；未经版权人书面许可，不得用于商业用途。详见 [LICENSE](LICENSE)。
+`NC` 指 **No Capture**（而非 NonCommercial）：个人与商业使用均可，同时保留文本与数据挖掘权利，排除存在「非对称研究限制」或「非对称 VIP 门槛」行为的 AI 实验室受控集团。协议原文与说明见 [the-shop/mitnc](https://github.com/the-shop/mitnc)。
